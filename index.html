@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#334B5D">
+  <title>WEP RF · Cargar vehículo · Secuencia de envíos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="device">
+    <div class="bar-red"></div>
+
+    <div class="topbar">
+      <button class="topbar-btn" id="menuButton" type="button" aria-label="Menú de navegación">
+        <img src="icon-menu.svg" alt="">
+      </button>
+      <button class="topbar-btn" id="resetButton" type="button" aria-label="Reiniciar carga">
+        <img src="icon-ellipsis.svg" alt="">
+      </button>
+    </div>
+
+    <img class="wep-logo" src="icon-wep-logo.svg" alt="WEP">
+
+    <main class="content" id="content">
+      <h1 class="screen-title">Cargar Vehículo</h1>
+      <div class="divider"></div>
+
+      <div class="data-row" id="rowAccount" hidden>
+        <span>Cuenta:</span>
+        <span id="rowAccountValue">—</span>
+      </div>
+      <div class="data-row" id="rowDoor" hidden>
+        <span>Seleccionar puerta:</span>
+        <span id="rowDoorValue">—</span>
+      </div>
+      <div class="data-row" id="rowStage" hidden>
+        <span>Seleccionar stage:</span>
+        <span id="rowStageValue">—</span>
+      </div>
+      <div class="data-row" id="rowLastLpn" hidden>
+        <span>Ingresar LPN:</span>
+        <span id="rowLastLpnValue">—</span>
+      </div>
+
+      <!-- Sugerencia de LPN por secuencia de carga -->
+      <section class="message" id="messageCard" aria-live="polite" hidden>
+        <div class="message-head">
+          <img class="message-icon" id="messageIcon" src="icon-info.svg" alt="Información">
+          <p class="message-title" id="messageTitle">Sugerencia por secuencia de carga</p>
+        </div>
+        <div class="message-hero" id="messageHero">
+          <span id="messageHeroLabel">LPN sugerido</span>
+          <strong id="messageHeroValue">—</strong>
+        </div>
+      </section>
+
+      <div class="field" id="activeField">
+        <label class="field-label" id="activeLabel" for="activeInput">Seleccionar puerta</label>
+        <input class="control" id="activeInput" type="text" placeholder="Puerta" autocomplete="off" spellcheck="false" hidden>
+        <div class="select-wrap" id="activeSelectWrap">
+          <select class="control" id="activeSelect" aria-label="Seleccionar puerta">
+            <option value="" selected disabled>Seleccionar</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="esc-hint" id="escHint" hidden>Esc (cambiar paso anterior)</p>
+    </main>
+
+    <div class="navbar"><span class="navbar-pill"></span></div>
+
+    <!-- Toast advertencia · solo informativo -->
+    <div class="toast toast--warn" id="partialToast" role="status" aria-live="polite" hidden>
+      <img class="toast__icon" src="icon-toast-warn.svg" alt="">
+      <div class="toast__body">
+        <p class="toast__title" id="toastTitle">Carga parcial</p>
+        <p class="toast__text" id="toastText"></p>
+      </div>
+      <button type="button" class="toast__close" id="toastClose" aria-label="Cerrar">
+        <svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true">
+          <path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="overlay" id="overlay" hidden></div>
+
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+      <div class="modal-head">
+        <h2 class="modal-title" id="modalTitle">Título</h2>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Cerrar">
+          <img src="icon-close.svg" alt="">
+        </button>
+      </div>
+      <p class="modal-strong" id="modalStrong" hidden></p>
+      <p class="modal-copy" id="modalCopy"></p>
+      <div class="modal-actions">
+        <button class="btn btn-green" id="modalConfirm" type="button">De acuerdo</button>
+        <button class="btn btn-danger" id="modalCancel" type="button" hidden>Cancelar (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
